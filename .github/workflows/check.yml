@@ -1,0 +1,35 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v7
+        with:
+          repository: SanjuroTV/Sanjuro
+          path: server
+      - name: The rules are the same as Sanjuro's
+        run: |
+          for file in rules/{commit-messages,no-private-links,no-real-hosts,no-named-products-in-plans}.mdc skills/commit-messages/SKILL.md; do
+            cmp "plugin/.cursor/$file" "server/.cursor/$file"
+          done
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Run its tests
+        run: server/bin/dev test-plugin plugin -rs
+      # Checks its files, then installs and uninstalls it in an empty library.
+      - name: Make the release's file
+        run: server/bin/dev flask plugins pack "$PWD/plugin"

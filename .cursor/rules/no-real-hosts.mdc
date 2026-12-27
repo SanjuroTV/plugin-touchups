@@ -1,0 +1,26 @@
+---
+description: Never show the maintainer's real servers, hardware, addresses, accounts or library in mockups, screenshots, sample data, tests, docs, commits or PRs; use reserved placeholders
+alwaysApply: true
+---
+
+# No real servers, accounts or libraries
+
+The maintainer's own servers, addresses and accounts are private, even ones that only resolve on a home network.
+A mockup, a screenshot or a sample that shows one passes it on to whoever sees it.
+
+- Never show a real hostname, IP address, port, email or profile name of the maintainer's in a mockup, a
+  screenshot, sample data, a test, a doc, a commit message or a PR, even where the mockup or doc stays private.
+- Use reserved placeholders instead: `home.example` or `media.example.com` for a server, `192.0.2.10` for an IP
+  address, `maya@example.com` for an email, made-up names (Maya, Leo, Ada) for profiles.
+- Don't name the real one even to say it's left out: a rule, a note or a commit that names it exposes it too.
+- Screenshots come from a scratch server with a made-up library and made-up accounts, never from a real one.
+- Before committing, check the staged diff for any of the maintainer's real hosts or accounts you know of.
+
+The same goes for what a server is and what's on it:
+
+- **Hardware:** say what matters to the design ("a low-power 4-core server without AVX"), never the make, model or
+  processor, or how much disk is free.
+- **The library:** never say what the maintainer has, watches or how many files there are, from a scan, a log or a copy of
+  the database. Round measurements ("about 3,000 videos"), describe a file by what matters ("a 23-minute MP4"), and never
+  copy a real path. Well-known titles are fine as made-up examples, not as what a real library holds.
+- **People:** never a household member's name, in a test or a sample either.

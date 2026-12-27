@@ -1,0 +1,28 @@
+{% from "_plugins.html" import script %}
+{#- Picture shape, in a video's File card (the core's `video_file` slot). Its controls name the edit form, so Save
+    saves them (`web.after_change`). Without script it works the same; the script previews the picked shape in the
+    image above the card and says what saving will do. -#}
+<div class="touchups" data-touchups data-saved="{{ saved }}" data-own="{{ own or '' }}">
+  <div class="fld-head"><span class="lbl" id="touchups-label">Picture shape</span>{% if own %}<span class="state">the file says {{ own }}</span>{% endif %}</div>
+  <input type="hidden" name="{{ video_field }}" value="{{ video.id }}" form="video-form">
+  <span class="seg{{ ' touchups-off' if why_not }}" role="radiogroup" aria-labelledby="touchups-label">
+    {%- for value, label in choices -%}
+      <label><input type="radio" name="{{ field }}" value="{{ value }}" form="video-form"{% if value == shape %} checked{% endif %}{% if why_not %} disabled{% endif %}> {{ label }}</label>
+    {%- endfor -%}
+  </span>
+  <p class="hint" data-touchups-line="idle">
+    {%- if why_not -%}{{ why_not }}
+    {%- elif failed and saved and in_effect -%}The new shape couldn’t be made: {{ failed }} Players are still told to show it at <b>{{ saved }}</b>.
+    {%- elif failed -%}This file couldn’t be corrected: {{ failed }}
+    {%- elif waiting -%}Its corrected header is being made again. Until then, players get the file’s own shape.
+    {%- elif saved and in_effect -%}Players are told to show it at <b>{{ saved }}</b>. <b>Original</b> puts back the file’s own shape.
+    {%- elif saved -%}Saved as <b>{{ saved }}</b>, but not in effect yet: its corrected header hasn’t been made for this file. Until then, players get the file’s own shape.
+    {%- else -%}For a picture that looks stretched or squeezed. Sanjuro tells players the new shape as it sends the file; the file itself isn’t changed.
+    {%- endif -%}
+  </p>
+  {% if not why_not %}
+    <p class="hint" data-touchups-line="changed" hidden>Saving shows it at <b data-touchups-value></b> in every player, the Apple TV app and AirPlay included, and draws its automatic image again.</p>
+    <p class="hint" data-touchups-line="original" hidden>Saving puts back the file’s own shape{% if own %} (<b>{{ own }}</b>){% endif %} everywhere, and draws its automatic image again.</p>
+  {% endif %}
+</div>
+{{ script('touchups', 'js/touchups.js') }}

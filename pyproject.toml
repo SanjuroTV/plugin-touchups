@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Sanjuro in the name, because pip shares one namespace with every other Python package.
+name = "sanjuro-plugin-touchups"
+dynamic = ["version"]
+description = "A Sanjuro plugin that corrects a video's picture shape without changing the file"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+# None: it runs inside Sanjuro, which brings Flask and SQLAlchemy.
+dependencies = []
+
+# How Sanjuro finds it: the name must be the plugin's.
+[project.entry-points."sanjuro.plugins"]
+touchups = "sanjuro_touchups:PLUGIN"
+
+[tool.setuptools]
+packages = ["sanjuro_touchups"]
+
+[tool.setuptools.package-data]
+sanjuro_touchups = ["migrations/*.py", "templates/touchups/*.html", "static/css/*.css", "static/js/*.js"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sanjuro_touchups.VERSION"}
+
+# As Sanjuro's: mistakes, not style.
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# The tests take Sanjuro's fixtures as arguments, which reads as a redefinition.
+"tests/*" = ["F811"]

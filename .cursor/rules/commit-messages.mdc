@@ -1,0 +1,17 @@
+---
+description: Commit messages are one short conversational sentence about the change, with no Co-authored-by trailer
+alwaysApply: true
+---
+
+# Commit messages
+
+Follow `.cursor/skills/commit-messages/SKILL.md` whenever you write, amend, or review a commit message.
+
+- One or two short sentences, in conversational language. Say what changed.
+- If something was fixed, a brief explanation of the nature of the fix is enough. Leave out the testing, the motivation, and the process.
+- Name a technology when that name is the change. Do not explain how it works.
+- No `Co-authored-by` trailer, and no `feat:` / `fix:` prefix.
+- Do not leave personal information in the commit. Anonymize/sanitize things related to personal collection or detail.
+- Small related fixes to changes already committed: on a branch with a pull request, make a new commit, so nothing
+  already pushed is rewritten. Amend only commits that have no pull request (a direct push to `master`, a branch
+  without one yet).

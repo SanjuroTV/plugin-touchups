@@ -1,0 +1,36 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 publishes a release with touchups-1.0.0.zip attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v7
+        with:
+          repository: SanjuroTV/Sanjuro
+          path: server
+      - name: Install Sanjuro
+        run: pip install -e ./server
+      - name: Make the release's file
+        run: flask --app sanjuro plugins pack plugin --tag "$GITHUB_REF_NAME"
+        env:
+          SANJURO_SECRET_KEY: not-a-server
+      # The file is attached as the release is made, so it works with immutable releases.
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

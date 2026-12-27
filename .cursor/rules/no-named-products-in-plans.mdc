@@ -1,0 +1,16 @@
+---
+description: Plans and docs may say what similar applications do, but never name them
+alwaysApply: true
+---
+
+# Other applications in plans, unnamed
+
+Looking at how similar applications solve something is useful, and a plan can say what was found. It never
+names them.
+
+- Say how many were checked and how many do what: "Four similar applications were checked: all four replace
+  their data on restore; two take a safety backup first."
+- No product names, links to their docs or code, or quotes from them, in plans, docs, commit messages or PRs.
+- Keep the comparison short, and put it where it explains a decision. The plan's design stands on its own
+  reasons, not on what others do.
+- Name them to the maintainer in the conversation, where he can follow up.

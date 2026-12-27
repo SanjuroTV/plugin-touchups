@@ -1,0 +1,17 @@
+---
+description: Never write links to private mockups, artifacts or canvases, or paths on someone's machine, into the repo
+alwaysApply: true
+---
+
+# No private links in the repo
+
+The repo is public. Mockups, design canvases and other artifacts are private to the maintainer, and folders on
+his machine mean nothing to anyone else.
+
+- Never put their addresses in a file in the repo, a commit message or a PR: no `claude.ai/artifact/…` links,
+  no links to other private documents or canvases, no local paths such as `~/mockups/…` or `/Users/…`.
+- Talking about mockups is fine: say they exist, what the options were, which was chosen and their labels
+  ("Mockups were kept outside the repo (P1–P9); option B was chosen").
+- Give the link to the maintainer in the conversation instead.
+- Before committing, check the staged diff for such links:
+  `git diff --cached | grep -nE 'claude\.ai/|/artifact/|~/|/Users/'`.
