@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   release:
@@ -15,6 +16,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: plugin
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -28,9 +30,23 @@ jobs:
         run: flask --app sanjuro plugins pack plugin --tag "$GITHUB_REF_NAME"
         env:
           SANJURO_SECRET_KEY: not-a-server
+      # What people read when they're offered the update: the titles of the pull requests since the release before
+      # that changed the plugin itself, not only its tests or this workflow.
+      - name: Write what changed
+        shell: bash
+        working-directory: plugin
+        run: |
+          before=$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          git rev-list --reverse --first-parent "${before:-$GITHUB_REF_NAME}..$GITHUB_REF_NAME" -- 'sanjuro_*' requirements.txt | while read -r commit; do
+            gh api "repos/$GH_REPO/commits/$commit/pulls" --jq '.[] | select(.merged_at) | "- " + .title'
+          done | awk '!seen[$0]++' > ../notes.md
+          cat ../notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
       # The file is attached as the release is made, so it works with immutable releases.
       - name: Publish the release
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
